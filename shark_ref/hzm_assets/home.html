@@ -1,0 +1,221 @@
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>登录过期</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                overflow: hidden;
+            }
+
+            .auth-container {
+                text-align: center;
+                color: white;
+                z-index: 10;
+                position: relative;
+            }
+
+            .auth-icon {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+                animation: bounce 1s infinite alternate;
+            }
+
+            .auth-title {
+                font-size: 2rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+                animation: fadeInUp 0.8s ease-out;
+            }
+
+            .auth-message {
+                font-size: 1.1rem;
+                opacity: 0.9;
+                margin-bottom: 2rem;
+                animation: fadeInUp 0.8s ease-out 0.2s both;
+            }
+
+            .countdown-container {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border-radius: 15px;
+                padding: 1.5rem 2rem;
+                display: inline-block;
+                animation: fadeInUp 0.8s ease-out 0.4s both;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            }
+
+            .countdown-text {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .countdown-number {
+                font-size: 2.5rem;
+                font-weight: bold;
+                color: #ffd700;
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+                animation: pulse 1s infinite;
+            }
+
+            .particles {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                z-index: 1;
+            }
+
+            .particle {
+                position: absolute;
+                width: 6px;
+                height: 6px;
+                background: rgba(255, 255, 255, 0.6);
+                border-radius: 50%;
+                animation: float 3s infinite ease-in-out;
+            }
+
+            @keyframes bounce {
+                0% { transform: translateY(0); }
+                100% { transform: translateY(-10px); }
+            }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+            }
+
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .auth-icon {
+                    font-size: 3rem;
+                }
+                .auth-title {
+                    font-size: 1.5rem;
+                }
+                .auth-message {
+                    font-size: 1rem;
+                }
+                .countdown-number {
+                    font-size: 2rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- 粒子背景 -->
+        <div class="particles" id="particles"></div>
+        
+        <div class="auth-container">
+            <div class="auth-icon">🔒</div>
+            <h1 class="auth-title">登录已过期</h1>
+            <p class="auth-message">您的登录状态已失效，需要重新登录</p>
+            
+            <div class="countdown-container">
+                <div class="countdown-text">即将跳转到登录页</div>
+                <div class="countdown-number" id="countdown">3</div>
+            </div>
+        </div>
+
+        <script>
+            // 创建粒子背景
+            function createParticles() {
+                const particlesContainer = document.getElementById('particles');
+                const particleCount = 50;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 3 + 's';
+                    particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            // 倒计时功能
+            let countdownValue = 3;
+            const countdownElement = document.getElementById('countdown');
+            
+            const countdownTimer = setInterval(() => {
+                countdownValue--;
+                countdownElement.textContent = countdownValue;
+                
+                if (countdownValue <= 0) {
+                    clearInterval(countdownTimer);
+                    // 添加淡出效果
+                    document.body.style.transition = 'opacity 0.5s ease-out';
+                    document.body.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'login';
+                    }, 500);
+                }
+            }, 1000);
+
+            // 初始化
+            document.addEventListener('DOMContentLoaded', function() {
+                createParticles();
+                
+                // 添加键盘事件，按任意键立即跳转
+                document.addEventListener('keydown', function() {
+                    clearInterval(countdownTimer);
+                    window.location.href = 'login';
+                });
+                
+                // 添加点击事件，点击任意位置立即跳转
+                document.addEventListener('click', function() {
+                    clearInterval(countdownTimer);
+                    window.location.href = 'login';
+                });
+            });
+
+            // 阻止页面缓存
+            window.addEventListener('pageshow', function(event) {
+                if (event.persisted) {
+                    window.location.reload();
+                }
+            });
+        </script>
+    </body>
+    </html>
+    

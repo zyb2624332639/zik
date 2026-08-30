@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豪猪-助力远离营销骚扰</title>
+    <meta name="description" content="豪猪(Haozhuma)是一家专业的防营销骚扰解决方案服务提供商,支持Windows、安卓、苹果、网页,采用三重加密技术,有效防止营销骚扰,保护您的安全">
+    <meta name="keywords" content="Haozhuma,豪猪网">
+    <link rel="stylesheet" href="../../layuiadmin/layui/css/layui.css">
+    <link rel="stylesheet" href="../../layuiadmin/style/admin.css">
+    <link rel="stylesheet" href="../../layuiadmin/style/login.css">
+    <style>
+        body {
+            margin: 0px 0;
+        }
+        .inp {
+            border: 1px solid gray;
+            padding: 0 10px;
+            width: 200px;
+            height: 30px;
+            font-size: 18px;
+        }
+        .btn {
+            border: 1px solid gray;
+            width: 300px;
+            height: 30px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        #embed-captcha {
+            width: 300px;
+            margin: 0 auto;
+        }
+        .show {
+            display: block;
+        }
+        .hide {
+            display: none;
+        }
+        #notice {
+            color: red;
+        }
+        .hidden {
+            display: none;
+        }
+        .layui-form-item {
+            position: relative;
+        }
+        .field-label {
+            position: absolute;
+            left: 1px;
+            top: 1px;
+            bottom: 1px;
+            width: 92px;
+            line-height: 36px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            background: #f7f7f7;
+            border-right: 1px solid #e6e6e6;
+            border-radius: 2px 0 0 2px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .layui-form-item .layui-input {
+            padding-left: 104px;
+        }
+        .layui-form-item select.layui-input {
+            padding-left: 104px;
+            height: 38px;
+        }
+        .layadmin-user-login-main {
+            width: 560px;
+            max-width: 92vw;
+        }
+        .contact-combo {
+            display: flex;
+            align-items: center;
+            height: 38px;
+            border: 1px solid #e6e6e6;
+            border-radius: 2px;
+            background: #fff;
+            box-sizing: border-box;
+        }
+        .contact-combo .contact-type {
+            flex: 0 0 93px;
+            width: 93px;
+            min-width: 93px;
+            max-width: 93px;
+            height: 36px;
+            padding-left: 8px;
+            border: none;
+            border-right: 1px solid #e6e6e6;
+            background: transparent;
+            box-sizing: border-box;
+            outline: none;
+            cursor: pointer;
+        }
+        .contact-combo .contact-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 36px;
+            padding: 0 10px;
+            border: none;
+            background: transparent;
+            box-sizing: border-box;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layadmin-user-login layadmin-user-display-show" id="LAY-user-login" style="display: none;">
+    <div class="layadmin-user-login-main">
+        <div class="layadmin-user-login-box layadmin-user-login-header">
+            <h2>注册</h2>
+        </div>
+        <div class="layadmin-user-login-box  layui-form">
+            <form id="registerForm">
+                <div class="layui-form-item">
+                    <label class="field-label">账号</label>
+                    <input type="text" name="user" id="LAY-user-login-username" placeholder="英文开头+数字，长度≥10位" class="layui-input">
+                </div>
+                <div class="layui-form-item">
+                    <label class="field-label">密码</label>
+                    <input type="text" name="pass" id="LAY-user-login-password" placeholder="英文开头+数字，≥10位，别带符号" class="layui-input">
+                </div>
+                <div class="layui-form-item">
+                    <label class="field-label">确认密码</label>
+                    <input type="text" name="password1" placeholder="再次输入密码" class="layui-input">
+                </div>
+                <div class="layui-form-item">
+                    <label class="field-label">安全密码</label>
+                    <input type="text" name="anquan" placeholder="英文开头，不需要可乱填" class="layui-input">
+                </div>
+                <div class="layui-form-item">
+                    <div class="contact-combo">
+                        <select id="LAY-contact-type" class="contact-type" lay-ignore>
+                            <option value="tg@">telegram</option>
+                            <option value="pt@">potato</option>
+                        </select>
+                        <input type="text" name="qq" placeholder="联系方式，没有可乱填" class="contact-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="field-label">邮箱</label>
+                    <input type="text" name="yx" placeholder="不需要可乱填" class="layui-input">
+                </div>
+                <div class="layui-form-item">
+                    <label class="field-label">密保问题</label>
+                    <select id="mbwt" name="mbwt" lay-filter="aihao" class="layui-input">
+                        <option value="您父亲的姓名是？">您父亲的姓名是？</option>
+                        <option value="您母亲的姓名是？">您母亲的姓名是？</option>
+                        <option value="您爱人的生日是？">您爱人的生日是？</option>
+                        <option value="您的梦想是？">您的梦想是？</option>
+                        <option value="您重要的日子是？">您重要的日子是？</option>
+                    </select>
+                </div>
+                <div class="layui-form-item">
+                    <label class="field-label">密保答案</label>
+                    <input type="text" name="mbda" placeholder="建议填写中文" class="layui-input">
+                </div>
+                <div class="layui-form-item hidden" id="tuijian-container">
+                    <input type="text" name="tuijian" id="tuijian" placeholder="软件生成推荐人,可以留空不填写" readonly="readonly" class="layui-input">
+                </div>
+                <div class="layui-form-item">
+                    <button type="button" class="layui-btn layui-btn-fluid" id="registerBtn">注册</button>
+                </div>
+                <a href="login.php" class="layadmin-user-jump-change layadmin-link">返回登录</a>
+            </form>
+        </div>
+    </div>
+    <div class="layui-trans layadmin-user-login-footer">
+        <p>© 2022 <a href="#">-</a></p>
+    </div>
+</div>
+
+<script src="../../layuiadmin/layui/jquery.min.js"></script>
+<script src="../../layuiadmin/layui/layui.js"></script>
+<script src="../../config/config.js"></script>
+<script>
+    var $, form;
+
+    function getBrowserFingerprint() {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillText('Fingerprint', 2, 2);
+        
+        const fingerprint = {
+            screen: screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            language: navigator.language,
+            platform: navigator.platform,
+            canvas: canvas.toDataURL(),
+            webgl: getWebGLFingerprint(),
+            plugins: Array.from(navigator.plugins).map(p => p.name).join(',').substring(0, 100)
+        };
+        
+        return btoa(JSON.stringify(fingerprint));
+    }
+    
+    function getWebGLFingerprint() {
+        try {
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl');
+            if (!gl) return 'no-webgl';
+            return gl.getParameter(gl.RENDERER) + '|' + gl.getParameter(gl.VENDOR);
+        } catch (e) {
+            return 'webgl-error';
+        }
+    }
+    
+    function simpleEncrypt(text, key) {
+        let result = '';
+        for (let i = 0; i < text.length; i++) {
+            result += String.fromCharCode(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+        }
+        return btoa(result);
+    }
+
+    layui.config({
+        base: '../../../layuiadmin/'
+    }).extend({
+        index: 'lib/index'
+    }).use(['index', 'form', 'layer'], function(){
+        $ = layui.$;
+        var layer = layui.layer;
+        form = layui.form;
+    });
+    var LocString = String(window.document.location.href);
+    function getQueryStr(str) {
+        var rs = new RegExp("(^|)" + str + "=([^&]*)(&|$)", "gi").exec(LocString), tmp;
+        if (tmp = rs) {
+            return tmp[2];
+        }
+        return "";
+    }
+
+    $(document).ready(function () {
+        var action = getQueryStr("action");
+        var tuijianField = $("#tuijian");
+        var tuijianContainer = $("#tuijian-container");
+
+        if (action) {
+            tuijianField.val(action);
+            tuijianContainer.removeClass("hidden");
+        } else {
+            tuijianContainer.addClass("hidden");
+        }
+
+        $("#registerBtn").click(function () {
+            submitForm();
+        });
+
+        ['user', 'pass', 'password1', 'anquan', 'qq'].forEach(function (n) {
+            $('[name="' + n + '"]').on('input', function () {
+                var cleaned = this.value.replace(/[^A-Za-z0-9一-龥]/g, '');
+                if (cleaned !== this.value) {
+                    var pos = this.selectionStart - 1;
+                    this.value = cleaned;
+                    try { this.setSelectionRange(pos, pos); } catch (e) {}
+                }
+            });
+        });
+    });
+
+    function checkUsername() {
+        var username = document.getElementsByName('user')[0].value;
+        var usernameRegex = /^[a-zA-Z][a-zA-Z0-9]{9,}$/;
+        if (!usernameRegex.test(username)) {
+            return false;
+        }
+        return true;
+    }
+
+    function checkPassword() {
+        var password = document.getElementsByName('pass')[0].value;
+        var passwordRegex = /^[a-zA-Z][a-zA-Z0-9]{9,}$/;
+        if (!passwordRegex.test(password)) {
+            return false;
+        }
+        return true;
+    }
+
+    function checkSecondary() {
+        var password = document.getElementsByName('pass')[0].value;
+        var passwors = document.getElementsByName('password1')[0].value;
+        if (passwors != password) {
+            return false;
+        }
+        return true;
+    }
+
+    function submitForm() {
+        var username = $('#LAY-user-login-username').val();
+        if(checkUsername() == false){
+            layer.msg('账号必须以英文字母开头，且长度不能小于10！');
+            return false;
+        }
+        if(checkPassword() == false){
+            layer.msg('密码必须以英文字母开头，且长度不能小于10！');
+            return false;
+        }
+        if(checkSecondary() == false){
+            layer.msg('确认密码不一致,请重新输入');
+            return false;
+        }
+        var loadingIndex = layer.msg('正在加载验证码...', {
+            icon: 16,
+            shade: 0.5,
+            time: 0
+        });
+
+        const fingerprint = getBrowserFingerprint();
+        
+        $.ajax({
+            url: 'time.php',
+            method: 'GET',
+            success: function(timeData) {
+                $.ajax({
+                    url: 'Verificationcode.php',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        token: timeData.token,
+                        timestamp: timeData.timestamp
+                    }),
+                    success: function (res) {
+                        layer.close(loadingIndex);
+                        
+                        if (res.image_data) {
+                            captchaId = res.captcha_id;
+                            clickSequence = [];
+
+                            layer.open({
+                                type: 1,
+                                title: '验证码',
+                                area: ['350px', '360px'],
+                                content: `
+                                    <div id="content" style="text-align: center;">
+                                        <p style="display: inline-block; margin-right: 10px;">请按顺序点击：</p>
+                                        <img src="data:image/png;base64,${res.order}" style="width: auto; height: 25px; display: inline-block;" />
+                                    </div>
+                                    <canvas id="captcha" width="240" height="200" style="border: 1px solid #000; display: block; margin: 0 auto;"></canvas>
+                                `,
+                                success: function (layero, index) {
+                                    var canvas = document.getElementById('captcha');
+                                    var ctx = canvas.getContext('2d');
+                                    var img = new Image();
+
+                                    img.onload = function () {
+                                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                                        ctx.drawImage(img, 0, 0);
+                                    };
+                                    img.src = `data:image/png;base64,${res.image_data}`;
+
+                                    $(canvas).on('click', function (event) {
+                                        const rect = canvas.getBoundingClientRect();
+                                        const x = Math.round(event.clientX - rect.left);
+                                        const y = Math.round(event.clientY - rect.top);
+
+                                        clickSequence.push({ x, y });
+
+                                        ctx.beginPath();
+                                        ctx.arc(x, y, 15, 0, 2 * Math.PI);
+                                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                                        ctx.fill();
+
+                                        ctx.fillStyle = 'black';
+                                        ctx.font = '20px Arial';
+                                        ctx.textAlign = 'center';
+                                        ctx.textBaseline = 'middle';
+                                        ctx.fillText(clickSequence.length, x, y);
+
+                                        if (clickSequence.length === 4) {
+                                            layer.close(index);
+
+                                            var formDataArray = $("#registerForm").serializeArray();
+                                            var formData = {};
+                                            $.each(formDataArray, function(_, field) {
+                                                formData[field.name] = field.value;
+                                            });
+
+                                            formData.qq = $('#LAY-contact-type').val() + (formData.qq || '');
+
+                                            formData.clicks = clickSequence;
+                                            formData.captcha_id = captchaId;
+
+                                            $.post("geetest/web/RegServilet.php", JSON.stringify(formData), function (data) {
+                                                if (data.code != 200) {
+                                                    layer.msg(data.msg);
+                                                } else {
+                                                    layer.msg(data.msg);
+                                                    setTimeout(function () {
+                                                        window.location.href = "login.php";
+                                                    }, 2000);
+                                                }
+                                            }, "json").fail(function (xhr, status, error) {
+                                                layer.closeAll();
+                                                console.error("请求失败:", status, error);
+                                                layer.msg("请求失败，请稍后再试", {
+                                                    offset: '15px',
+                                                    time: 2000
+                                                });
+                                            });
+                                        }
+                                    });
+                                }
+                            });
+                        } else {
+                            layer.msg(res.msg || '验证码加载失败，请重试');
+                        }
+                    },
+                    error: function() {
+                        layer.close(loadingIndex);
+                        layer.msg('获取验证码失败，请重试');
+                    }
+                });
+            },
+            error: function() {
+                layer.close(loadingIndex);
+                layer.msg('获取服务器时间失败，请重试');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

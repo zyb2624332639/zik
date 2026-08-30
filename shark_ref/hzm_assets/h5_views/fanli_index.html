@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>邀请返利</title>
+<meta name="description" content="豪猪(Haozhuma)是一家专业的防营销骚扰解决方案服务提供商,支持Windows、安卓、苹果、网页,采用三重加密技术,有效防止营销骚扰,保护您的安全">
+<meta name="keywords" content="Haozhuma,豪猪网">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<link rel="stylesheet" href="../../layuiadmin/layui/css/layui.css" media="all">
+<script src="../../layuiadmin/lib/clipboard.min.js"></script>
+<script src="../../layuiadmin/layui/layui.js"></script>
+</head>
+<body>
+<div class="layui-form layui-form-pane" lay-filter="layuiadmin-form-useradmin" id="layuiadmin-form-useradmin" style="padding: 20px 0 0 0;">
+<blockquote class="layui-elem-quote" style="color: red;line-height: 2;">
+1：通过此链接注册并且首次是在线充值的，你会得到5%返利<br>
+2：如果需要提现返利，请下载电脑用户端<br>
+3：建议使用一个未使用的账户创建链接以便观察<br>
+4：QQ群：暂无<br>
+5：土豆群：haozhuma（非此id都是假冒的）<br>
+6：飞机群：haozhuma（非此id都是假冒的）
+</blockquote>
+<div class="layui-col-md10">
+<div class="layui-card">
+<div class="layui-card-header">
+<span style="color: red;">总推广人数： <span id="totalPeople">0</span>，总推广金额： <span id="totalAmount">0</span></span>
+</div>
+<div class="layui-card-body">
+<div class="layui-form-item">
+<label class="layui-form-label">链接</label>
+<div class="layui-input-inline" style="width: 50%;">
+<input type="text" class="layui-input" id="platformAccount" disabled>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">开始时间</label>
+<div class="layui-input-inline">
+<input type="text" class="layui-input" id="startTime" placeholder="请选择开始时间">
+</div>
+<label class="layui-form-label">结束时间</label>
+<div class="layui-input-inline">
+<input type="text" class="layui-input" id="endTime" placeholder="请选择结束时间">
+</div>
+<div class="layui-input-inline">
+<button class="layui-btn layui-btn-green" id="queryBtn">查询</button>
+</div>
+</div>
+<table class="layui-table" style="">
+<thead>
+<tr>
+<th>编号</th>
+<th>说明</th>
+<th>酬劳</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody id="tabList">
+</tbody>
+</table>
+</div>
+<div class="layui-form-item layui-hide">
+<input disabled type="button" lay-submit lay-filter="LAY-user-front-submit" id="LAY-user-front-submit" value="确认">
+</div>
+</div>
+</div>
+</div>
+<script>var $,form;layui.config({base:'../../../layuiadmin/' 
+ }).extend({index:'lib/index' 
+ }).use(['jquery','laydate','form','layer'],function(){$ =layui.jquery;var layer =layui.layer;form =layui.form;var laydate =layui.laydate;$.get("/api.php",res=>{document.getElementById('platformAccount').value ="https://h5.haozhuma.com/reg.html?action="+res.username;});var today =new Date();var year =today.getFullYear();var month =today.getMonth() + 1;var day =today.getDate();var currentDay =year + '-' + (month < 10 ?'0' :'') + month + '-' + (day < 10 ?'0' :'') + day;laydate.render({elem:'#startTime',type:'datetime',value:currentDay + ' 00:00:00',done:function (value,date) {$('#startTime').val(value + ' 00:00:00');}
+});laydate.render({elem:'#endTime',type:'datetime',value:currentDay + ' 23:59:59',done:function (value,date) {$('#endTime').val(value + ' 23:59:59');}
+});$('#queryBtn').click(function () {var startTime =$('#startTime').val();var endTime =$('#endTime').val();var url ="/api.php?type=42&startime=" + startTime + "&endtime=" + endTime;$.get(url,function (res) {var html ='';var i=0;$("#tabList").empty();for (var v in res.data) {var xh =$("#tabList>tr").length + 1;var ls =res.data[v];i++;html +='<tr>\n' +
+'            <td class="gxh" data-clipboard-text="' + i + '">' + i + '</td>\n' +
+'            <td class="gxh" data-clipboard-text="' + ls.sm + '">' + ls.sm + '</td>\n' +
+'            <td class="gxh" data-clipboard-text="' + ls.je + '">' + ls.je + '</td>\n' +
+'            <td class="gxh" data-clipboard-text="' + ls.sj + '">' + ls.sj + '</td>\n' +
+'</tr>';}
+$('#totalPeople').text(res.rs);$('#totalAmount').text(res.je);$("#tabList").html(html);if (res.code !=200) {layer.msg(res.msg,{icon:2,offset:'15px' });}
+});});});</script>
+</body>
+</html>

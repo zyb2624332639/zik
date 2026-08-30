@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>个人信息</title>
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<link rel="stylesheet" href="../../../layuiadmin/layui/css/layui.css" media="all">
+</head>
+<body>
+<div class="layui-form layui-form-pane" lay-filter="layuiadmin-form-useradmin" id="layuiadmin-form-useradmin" style="padding: 20px 0 0 0;">
+<div class="layui-col-md8" style="padding: 10px">
+<div class="layui-card">
+<div class="layui-card-header">
+API 配置
+</div>
+<div class="layui-card-body">
+<div class="layui-form-item">
+<label class="layui-form-label">API-账号</label>
+<div class="layui-input-block" style="display: flex;">
+<input disabled type="text" name="api_user" lay-verify="required" placeholder="API账号" autocomplete="off" class="layui-input">
+<button class="layui-btn layui-btn-sm" id="copy-api-user" style="margin-left: 10px;">复制</button>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">API-密码</label>
+<div class="layui-input-block" style="display: flex;">
+<input disabled type="text" name="api_pass" lay-verify="required" placeholder="API密码" autocomplete="off" class="layui-input">
+<button class="layui-btn layui-btn-sm" id="copy-api-pass" style="margin-left: 10px;">复制</button>
+</div>
+</div>
+<div class="layui-form-item">
+<div class="layui-input-block">
+<button class="layui-btn" id="generate-config">生成配置</button>
+<button class="layui-btn layui-btn-primary" id="query-config">查询配置</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="../../../layuiadmin/layui/layui.js"></script>
+<script src="../../../config/config.js"></script>
+<script>layui.config({base:'../../../layuiadmin/' 
+ }).extend({index:'lib/index' 
+ }).use(['index','form','layer'],function(){var $ =layui.$;var layer =layui.layer
+,form =layui.form;var token,username;$.post("/api.php",res =>{if (!res.token){layer.msg("获取Token失败");return;}
+token =res.token;username =res.username;if (!token){return;}
+$("#query-config").click();});$("#generate-config").on("click",function(){var apiUser =$("input[name='api_user']").val();var apiPass =$("input[name='api_pass']").val();if (apiUser &&apiPass) {layer.confirm('重新生成需要重新配置软件/脚本的API账号密码，确定吗？',function(index){layer.close(index);$.post("/api.php?type=45",{token:token },function(res){if(res.code !=200) {layer.msg(res.msg);return;}
+$("input[name='api_user']").val(res.api_user);$("input[name='api_pass']").val(res.api_pass);layer.msg("配置生成成功");});});} else {$.post("/api.php?type=45",{token:token },function(res){if(res.code !=200) {layer.msg(res.msg);return;}
+$("input[name='api_user']").val(res.api_user);$("input[name='api_pass']").val(res.api_pass);layer.msg("配置生成成功");});}
+});$("#query-config").on("click",function(){$.post("/api.php?type=44",{token:token },function(res){if(res.code !=200) {layer.msg(res.msg);return;}
+$("input[name='api_user']").val(res.api_user);$("input[name='api_pass']").val(res.api_pass);});});$("#copy-api-user").on("click",function(){var copyText =$("input[name='api_user']").val();navigator.clipboard.writeText(copyText).then(function() {layer.msg("API账号已复制");},function(err) {layer.msg("复制失败");});});$("#copy-api-pass").on("click",function(){var copyText =$("input[name='api_pass']").val();navigator.clipboard.writeText(copyText).then(function() {layer.msg("API密码已复制");},function(err) {layer.msg("复制失败");});});});</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>豪猪-助力远离营销骚扰</title>
+<meta name="description" content="豪猪(Haozhuma)是一家专业的防营销骚扰解决方案服务提供商,支持Windows、安卓、苹果、网页,采用三重加密技术,有效防止营销骚扰,保护您的安全">
+<meta name="keywords" content="Haozhuma,豪猪网">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../../layuiadmin/layui/css/layui.css" media="all">
+<link rel="stylesheet" href="../../layuiadmin/style/admin.css" media="all">
+<link rel="stylesheet" href="../../layuiadmin/style/login.css" media="all">
+<style>.mobile-tip-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;}.mobile-tip-box{background:white;border-radius:15px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,0.2);max-width:400px;width:90%;text-align:center;animation:slideUp 0.4s ease-out;}@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}.mobile-tip-icon{width:60px;height:60px;margin:0 auto 20px;background:linear-gradient(135deg,#01AAED,#01D7ED);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;}.mobile-tip-title{font-size:20px;font-weight:600;color:#333;margin-bottom:15px;}.mobile-tip-content{font-size:15px;color:#666;line-height:1.6;margin-bottom:25px;}.mobile-tip-buttons{display:flex;gap:15px;justify-content:center;}.mobile-tip-btn{padding:10px 25px;border:none;border-radius:25px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.3s ease;min-width:80px;}.mobile-tip-btn-primary{background:linear-gradient(135deg,#01AAED,#01D7ED);color:white;}.mobile-tip-btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(1,170,237,0.4);}.mobile-tip-btn-secondary{background:#f5f5f5;color:#666;border:1px solid #ddd;}.mobile-tip-btn-secondary:hover{background:#eee;transform:translateY(-1px);}.mobile-tip-device{margin:15px 0;padding:15px;background:#f8f9fa;border-radius:10px;border-left:4px solid #01AAED;}.mobile-tip-device-text{font-size:13px;color:#555;}</style>
+</head>
+<body>
+<div class="mobile-tip-overlay" id="mobileTipOverlay" style="display: none;">
+<div class="mobile-tip-box">
+<div class="mobile-tip-icon">
+📱
+</div>
+<div class="mobile-tip-title">检测到移动设备</div>
+<div class="mobile-tip-content">
+您当前可能是手机访问，我们为您提供了专门优化的手机版网页，体验更佳！
+</div>
+<div class="mobile-tip-device">
+<div class="mobile-tip-device-text">
+💡 手机版具有更好的触屏操作体验和页面加载速度
+</div>
+</div>
+<div class="mobile-tip-buttons">
+<button class="mobile-tip-btn mobile-tip-btn-secondary" onclick="closeMobileTip()">
+继续使用
+</button>
+<button class="mobile-tip-btn mobile-tip-btn-primary" onclick="goToMobile()">
+跳转手机版
+</button>
+</div>
+</div>
+</div>
+<div class="layadmin-user-login layadmin-user-display-show" id="LAY-user-login">
+<div class="layadmin-user-login-main">
+<div class="layadmin-user-login-box layadmin-user-login-header">
+<h2>登录</h2>
+</div>
+<div class="layadmin-user-login-box layadmin-user-login-body layui-form">
+<div class="layui-form-item">
+<label class="layadmin-user-login-icon layui-icon layui-icon-username" for="LAY-user-login-username"></label>
+<input type="text" name="username" id="LAY-user-login-username" lay-verify="required" placeholder="用户名" class="layui-input" value="">
+</div>
+<div class="layui-form-item">
+<label class="layadmin-user-login-icon layui-icon layui-icon-password" for="LAY-user-login-password"></label>
+<input type="password" name="password" id="LAY-user-login-password" lay-verify="required" placeholder="密码" class="layui-input" value="">
+</div>
+<div class="layui-form-item" style="margin-bottom: 20px;"></div>
+<div class="layui-form-item">
+<button class="layui-btn layui-btn-fluid" lay-submit lay-filter="LAY-user-login-submit">登 入</button>
+</div>
+</div>
+</div>
+<div class="layui-trans layadmin-user-login-footer">
+<p> <a href="#" style="margin-left:10px;color:#20a53a;">©2020-2024</a></p>
+</div>
+</div>
+<script src="../../layuiadmin/layui/layui.js"></script>
+<script>function isMobileDevice() {const userAgent =navigator.userAgent ||'';const mobileIdentifiers =['Android','iPhone','iPad','iPod','iOS','Mobile Safari','HarmonyOS','Windows Phone','Windows Mobile','BlackBerry','webOS','Symbian','Tizen','Firefox OS','KaiOS','Samsung','Huawei','Honor','Xiaomi','Redmi','POCO','OPPO','OnePlus','Realme','vivo','Vivo','iQOO','Meizu','ZTE','nubia','TCL','Alcatel','Lenovo','Motorola','Nokia','HTC','Sony','Xperia','LG','Google','Pixel','Nexus','Essential','Nothing','Mobile','Mobi','Phone','Touch','Wireless','Handheld'
+];return mobileIdentifiers.some(identifier =>userAgent.toLowerCase().includes(identifier.toLowerCase())
+);}
+ function closeMobileTip() {document.getElementById('mobileTipOverlay').style.display ='none';if (typeof(Storage) !=="undefined") {localStorage.setItem('skipMobileTip','true');}
+}
+function goToMobile() {window.location.href ='https://m.haozhuyun.com/app/login';}
+function checkMobileDevice(force =false) {console.log('检查移动设备...');console.log('是否移动设备:',isMobileDevice());console.log('User Agent:',navigator.userAgent);if (isMobileDevice()) {let skipTip =false;if (typeof(Storage) !=="undefined" &&!force) {skipTip =localStorage.getItem('skipMobileTip') ==='true';}
+console.log('跳过提示:',skipTip);if (!skipTip ||force) {console.log('显示移动设备提示');document.getElementById('mobileTipOverlay').style.display ='flex';}
+}
+}
+function getBrowserFingerprint() {const canvas =document.createElement('canvas');const ctx =canvas.getContext('2d');ctx.textBaseline ='top';ctx.font ='14px Arial';ctx.fillText('Fingerprint',2,2);const fingerprint ={screen:screen.width + 'x' + screen.height + 'x' + screen.colorDepth,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,language:navigator.language,platform:navigator.platform,canvas:canvas.toDataURL(),webgl:getWebGLFingerprint(),plugins:Array.from(navigator.plugins).map(p =>p.name).join(',').substring(0,100)
+};return btoa(JSON.stringify(fingerprint));}
+function getWebGLFingerprint() {try {const canvas =document.createElement('canvas');const gl =canvas.getContext('webgl');if (!gl) return 'no-webgl';return gl.getParameter(gl.RENDERER) + '|' + gl.getParameter(gl.VENDOR);} catch (e) {return 'webgl-error';}
+}
+function simpleEncrypt(text,key) {let result ='';for (let i =0;i < text.length;i++) {result +=String.fromCharCode(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));}
+return btoa(result);}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+layui.config({base:'../../layuiadmin/'
+}).extend({index:'lib/index'
+}).use(['index','layer','form'],function(){var $ =layui.$
+,layer =layui.layer
+,form =layui.form;let clickSequence =[];let captchaId ='';form.on('submit(LAY-user-login-submit)',function(obj){var username =$('#LAY-user-login-username').val();var password =$('#LAY-user-login-password').val();if (username ==='' ||password ==='') {layer.msg('请先输入账号和密码');return false;}
+var loadingIndex =layer.msg('正在加载验证码...',{icon:16,shade:0.5,time:0
+});const fingerprint =getBrowserFingerprint();$.ajax({url:'time.php',method:'GET',success:function(timeData) {$.ajax({url:'Verificationcode.php',method:'POST',contentType:'application/json',data:JSON.stringify({token:timeData.token,timestamp:timeData.timestamp
+}),success:function(res) {if (res.image_data) {captchaId =res.captcha_id;clickSequence =[];layer.open({type:1,title:'验证码',area:['350px','360px'],content:`
+                          <div id="content" style="text-align: center;">
+                            <p style="display: inline-block; margin-right: 10px;">请按顺序点击：</p>
+                            <img src="data:image/png;base64,${res.order}" style="width: auto; height: 25px; display: inline-block;" />
+                          </div>
+                          <canvas id="captcha" width="240" height="200" style="border: 1px solid #000; display: block; margin: 0 auto;"></canvas>
+                        `,success:function(layero,index) {var canvas =document.getElementById('captcha');var ctx =canvas.getContext('2d');var img =new Image();img.onload =function() {ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);};img.src =`data:image/png;base64,${res.image_data}`;$(canvas).on('click',function(event) {const rect =canvas.getBoundingClientRect();const x =Math.round(event.clientX - rect.left);const y =Math.round(event.clientY - rect.top);clickSequence.push({x,y });ctx.beginPath();ctx.arc(x,y,15,0,2 *Math.PI);ctx.fillStyle ='rgba(255, 255, 255, 0.8)';ctx.fill();ctx.fillStyle ='black';ctx.font ='20px Arial';ctx.textAlign ='center';ctx.textBaseline ='middle';ctx.fillText(clickSequence.length,x,y);if (clickSequence.length ===4) {layer.close(index);var dataToSend ={clicks:clickSequence,captcha_id:captchaId,username:username,password:password
+};$.post("",JSON.stringify(dataToSend),function(res) {if (res.code ===0) {layer.msg(res.msg ||"登录成功",{offset:'15px',time:2000
+});location.href =window.location.protocol + '//' + window.location.host + '/index.php';} else {layer.closeAll();layer.msg(res.msg ||"登录失败",{offset:'15px',time:2000
+});}
+},"json").fail(function(xhr,status,error) {layer.closeAll();console.error("请求失败:",status,error);layer.msg("请求失败，请稍后再试",{offset:'15px',time:2000
+});});}
+});}
+});} else {layer.msg(res.msg ||'验证码加载失败，请重试');}
+},complete:function() {layer.close(loadingIndex);},error:function(xhr,status,error) {layer.close(loadingIndex);layer.msg('获取验证码失败，请重试');}
+});},error:function() {layer.close(loadingIndex);layer.msg('获取服务器时间失败，请重试');}
+});return false;});});</script>
+</body>
+</html>

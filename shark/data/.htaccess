@@ -1,0 +1,9 @@
+# 鲨鱼码数据目录保护（Apache）：禁止任何 Web 访问
+# 数据文件本身也带 <?php exit; ?> 保护头，双重保险
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

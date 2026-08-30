@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>请输入充值金额</title>
+<meta name="description" content="豪猪(Haozhuma)是一家专业的防营销骚扰解决方案服务提供商,支持Windows、安卓、苹果、网页,采用三重加密技术,有效防止营销骚扰,保护您的安全">
+<meta name="keywords" content="Haozhuma,豪猪网">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<link rel="stylesheet" href="../../layuiadmin/layui/css/layui.css" media="all">
+<script src="../../layuiadmin/lib/clipboard.min.js"></script>
+<script src="../../layuiadmin/layui/layui.js"></script>
+<style>.flex-container{display:flex;gap:20px;}.info-block{width:60%;}.qr-block{width:40%;}#qrcode img{max-width:330px;height:300px;display:block;margin:0 auto;width:100%;cursor:pointer;}.qr-tip{margin-top:10px;color:#666;font-size:14px;}@media screen and (max-width:768px){.flex-container{flex-direction:column;}.info-block,.qr-block{width:100% !important;}#qrcode img{max-width:100%;height:auto;}}</style>
+</head>
+<body>
+<div class="layui-form layui-form-pane" lay-filter="layuiadmin-form-useradmin" id="layuiadmin-form-useradmin" style="padding: 20px 0 0 0;">
+<div class="layui-col-md10" style="padding: 10px">
+<div class="layui-card">
+<div class="layui-tab-content" style="height: 100px;">
+<div class="layui-form-item">
+<label class="layui-form-label">充值渠道</label>
+<div class="layui-input-block" style="width: 70%;">
+<select name="paylist" lay-verify="required" id="paylist" lay-search>
+<option value="">请先点击刷新渠道按钮</option>
+</select>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">输入金额</label>
+<div class="layui-input-inline">
+<input id="amount" type="amount" name="amount" lay-verify="required" placeholder="输入充值金额" autocomplete="off" class="layui-input">
+</div>
+<button class="layui-btn" onclick="Gopay()">确认充值</button>&nbsp;
+<button class="layui-btn" onclick="addPaylist()">刷新渠道</button>
+</div>
+</div>
+<br>
+<div class="layui-card-body">
+<div class="flex-container">
+<blockquote class="layui-elem-quote qr-block" style="text-align: center; display: none;">
+<div id="timeout" style="margin-bottom: 10px; font-weight: bold;"></div>
+<div id="qrcode"></div>
+<div class="qr-tip">长按二维码可以打开链接</div>
+</blockquote>
+<blockquote class="layui-elem-quote info-block" style="color: red; line-height: 2;">
+1：我们仅提供短信接收服务，新号老号请自行检测，如不适合请勿使用！<br>
+2：我们不持有号码，号码源自提供商，所以号码随时失效，重要业务切勿绑定<br>
+3：部分提供商为了利益最大化很在多个地方上卡，有可能导致账号被盗，请勿绑定重要业务<br>
+4：如果您不熟悉或者不会使用，请阅读使用帮助，不会用的情况下不建议使用<br><br>
+5：生成二维码后，您只有180秒的时间，如果超出时间支付订单会导致不到账的问题<br>
+6：如果遇到在线充值不到账，请务必联系我们飞机/土豆，我们会尽快为你解决<br>
+7：QQ群：暂无<br>
+8：土豆群：haozhuma（非此id都是假冒的）<br>
+9：飞机群：haozhuma（非此id都是假冒的）
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="layui-form layui-form-pane" lay-filter="layuiadmin-form-useradmin" id="layuiadmin-form-useradmin" style="padding: 20px 0 0 0;">
+<div id="divResult"></div>
+</div>
+<script src="../../layuiadmin/layui/jquery.min.js"></script>
+<script src="../../layuiadmin/jquery.qrcode.min.js"></script>
+<script src="../../../config/config.js"></script>
+<script>var $,form,token,listPhone,orderId,Nums;listPhone =[];function getBrowserFingerprint() {const canvas =document.createElement('canvas');const ctx =canvas.getContext('2d');ctx.textBaseline ='top';ctx.font ='14px Arial';ctx.fillText('Fingerprint',2,2);const fingerprint ={screen:screen.width + 'x' + screen.height + 'x' + screen.colorDepth,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,language:navigator.language,platform:navigator.platform,canvas:canvas.toDataURL(),webgl:getWebGLFingerprint(),plugins:Array.from(navigator.plugins).map(p =>p.name).join(',').substring(0,100)
+};return btoa(JSON.stringify(fingerprint));}
+function getWebGLFingerprint() {try {const canvas =document.createElement('canvas');const gl =canvas.getContext('webgl');if (!gl) return 'no-webgl';return gl.getParameter(gl.RENDERER) + '|' + gl.getParameter(gl.VENDOR);} catch (e) {return 'webgl-error';}
+}
+function simpleEncrypt(text,key) {let result ='';for (let i =0;i < text.length;i++) {result +=String.fromCharCode(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));}
+return btoa(result);}
+layui.config({base:'../../../layuiadmin/'
+}).extend({index:'lib/index'
+}).use(['index','form','layer'],function(){$ =layui.$;var layer =layui.layer;form =layui.form;$.get("/api.php",res=>{token =res.token;})
+addPaylist();});var clipboard =new ClipboardJS('.gxh');clipboard.on('success',function(e) {console.info('Action:',e.action);console.info('Text:',e.text);console.info('Trigger:',e.trigger);e.clearSelection();layer.msg("复制成功");});function Gopay() {var url =$("#paylist").val();var val =$("#amount").val();if(url==""){layer.msg("请选择充值渠道",{icon:2,offset:'15px'});return;}
+if(val=="" ||!val ||val < 1){layer.msg("请输入正确的充值金额",{icon:2,offset:'15px'});return;}
+var loadingIndex =layer.msg('正在加载验证码...',{icon:16,shade:0.5,time:0
+});const fingerprint =getBrowserFingerprint();$.ajax({url:'../../time.php',method:'GET',success:function(timeData) {$.ajax({url:'../../Verificationcode.php',method:'POST',contentType:'application/json',data:JSON.stringify({token:timeData.token,timestamp:timeData.timestamp
+}),success:function(res) {layer.close(loadingIndex);if (res.image_data) {let clickSequence =[];let captchaId =res.captcha_id;layer.open({type:1,title:'验证码',area:['350px','360px'],content:`
+                                    <div id="content" style="text-align: center;">
+                                        <p style="display: inline-block; margin-right: 10px;">请按顺序点击：</p>
+                                        <img src="data:image/png;base64,${res.order}" style="width: auto; height: 25px; display: inline-block;" />
+                                    </div>
+                                    <canvas id="captcha" width="240" height="200" style="border: 1px solid #000; display: block; margin: 0 auto;"></canvas>
+                                `,success:function(layero,index) {var canvas =document.getElementById('captcha');var ctx =canvas.getContext('2d');var img =new Image();img.onload =function() {ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);};img.src =`data:image/png;base64,${res.image_data}`;$(canvas).on('click',function(event) {const rect =canvas.getBoundingClientRect();const x =Math.round(event.clientX - rect.left);const y =Math.round(event.clientY - rect.top);clickSequence.push({x,y });ctx.beginPath();ctx.arc(x,y,15,0,2 *Math.PI);ctx.fillStyle ='rgba(255, 255, 255, 0.8)';ctx.fill();ctx.fillStyle ='black';ctx.font ='20px Arial';ctx.textAlign ='center';ctx.textBaseline ='middle';ctx.fillText(clickSequence.length,x,y);if (clickSequence.length ===4) {layer.close(index);var dataToSend ={clicks:clickSequence,captcha_id:captchaId,amount:val,url:url
+};$.ajax({url:'/api.php?type=18',method:'POST',data:JSON.stringify(dataToSend),contentType:'application/json',success:function(res) {if(res.code ==-1){layer.msg(res.Msg,{icon:2,offset:'15px'});return;}
+layer.msg(res.Msg,{"time":1500},()=>{if(res.Code==1){orderId =res.Feiyu_order;Nums =180;document.querySelector('.qr-block').style.display ='block';document.getElementById("qrcode").innerHTML=`
+                                                                <a href="${res.url}" target="_blank">
+                                                                    <img src='https://api.haozhuyun.com/qrcode/qrClient.php?data=${btoa(res.url)}' 
+                                                                         width='330' height='300' 
+                                                                         style='display: block; margin: 0 auto;'/>
+                                                                </a>`;}
+});},error:function() {layer.msg("请求失败，请稍后重试",{icon:2,offset:'15px'});}
+});}
+});}
+});} else {layer.msg(res.msg ||'验证码加载失败，请重试');}
+},error:function() {layer.close(loadingIndex);layer.msg('获取验证码失败，请重试');}
+});},error:function() {layer.close(loadingIndex);layer.msg('获取服务器时间失败，请重试');}
+});}
+setInterval("Query_OrderID()",3000);function addPaylist() {$.get("/api.php?type=36",res=>{if(res.code !=1){layer.msg("接口异常,请重新登陆!",{icon:2,offset:'15px'});return;}
+var html ='';html +='<option value="">请点击此处选择充值渠道</option>'
+for (val in res.data){var ls =res.data[val];html +='<option value="'+ls.url+'">'+ls.name+'</option>'
+}
+var list =$("#paylist");list.empty();list.append(html);form.render(0);layer.msg("加载完成");});}
+function Query_OrderID() {if(orderId &&orderId.length >11){$.get("/api.php?type=19&order_id="+orderId,res=>{Nums =Nums - 1;if(Nums < 1){document.querySelector('.qr-block').style.display ='none';document.getElementById('timeout').innerHTML ='订单状态：订单超时';}else{document.getElementById('timeout').innerHTML ='请使用相机或浏览器扫码，订单过期剩余' + Nums + '秒';}
+if(res.status==1){layer.msg("充值成功");Nums =0;orderId ="";document.getElementById('timeout').innerHTML ='订单状态：支付完成';document.querySelector('.qr-block').style.display ='none';}
+});if(Nums < 1){orderId ="";document.querySelector('.qr-block').style.display ='none';document.getElementById('timeout').innerHTML ="订单状态：订单超时";}
+}
+}
+</script>
+</body>
+</html>

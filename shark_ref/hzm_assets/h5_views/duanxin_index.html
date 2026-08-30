@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>项目列表</title>
+<meta name="description" content="豪猪(Haozhuma)是一家专业的防营销骚扰解决方案服务提供商,支持Windows、安卓、苹果、网页,采用三重加密技术,有效防止营销骚扰,保护您的安全">
+<meta name="keywords" content="Haozhuma,豪猪网">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<link rel="stylesheet" href="../../layuiadmin/layui/css/layui.css" media="all">
+<script src="../../layuiadmin/lib/clipboard.min.js"></script>
+<script src="../../layuiadmin/layui/layui.js"></script>
+<style>.phone-cell{display:inline-flex;align-items:center;gap:8px;}.detect-btn{color:#1E9FFF;cursor:pointer;user-select:none;white-space:nowrap;}.detect-btn:hover{text-decoration:underline;}.detect-text{color:#666;cursor:default;}.layui-layer-msg{word-break:break-all;}@media (max-width:768px){.table-wrap{overflow-x:auto;}}.detect-pill{display:inline-block;padding:2px 8px;margin-left:4px;border-radius:999px;font-size:12px;line-height:1.6;user-select:none;cursor:default;white-space:nowrap;border:1px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,0.15);transition:transform 0.15s ease,box-shadow 0.15s ease,background 0.2s ease,color 0.2s ease,border-color 0.2s ease;}.detect-pill:hover{transform:translateY(-1px);box-shadow:0 3px 6px rgba(0,0,0,0.18);}.detect-pill-new{background:#0f5132;color:#d1f2e0;border-color:#145a3a;}.detect-pill-old{background:#dc3545;color:#ffffff;border-color:#b02a37;}@media (prefers-color-scheme:dark){.detect-pill-new{background:#0b3d29;border-color:#0f5132;color:#cdeedc;}.detect-pill-old{background:#b02a37;border-color:#842029;color:#fff;}}.copy-able{cursor:pointer;transition:color 0.2s;}.copy-able:hover{color:#1E9FFF;text-decoration:underline;}.input-button-group{display:flex;width:100%;gap:8px;align-items:center;}.input-button-group .layui-input{flex:1;min-width:120px;width:0;}.input-button-group .layui-btn{flex-shrink:0;white-space:nowrap;min-width:80px;}@media (max-width:768px){.input-button-group{gap:6px;}.input-button-group .layui-btn{padding:0 12px;font-size:12px;min-width:70px;}.input-button-group .layui-input{min-width:100px;}}@media (max-width:480px){.input-button-group{gap:4px;}.input-button-group .layui-input{min-width:80px;font-size:12px;}.input-button-group .layui-btn{padding:0 8px;font-size:11px;min-width:60px;}}</style>
+</head>
+<body>
+<div class="layui-form layui-form-pane" lay-filter="layuiadmin-form-useradmin" id="layuiadmin-form-useradmin" style="padding: 20px 0 0 0;">
+<div class="layui-col-md11" style="padding: 10px">
+<div class="layui-card">
+<div class="layui-card-body">
+<blockquote class="layui-elem-quote" style="color: red;line-height: 2;">
+1：我们仅提供短信接收服务，新号老号请自行检测，如不适合请勿使用！<br>
+2：我们不持有号码，号码源自提供商，所以号码随时失效，重要业务切勿绑定<br>
+3：部分提供商为了利益最大化很在多个地方上卡，有可能导致账号被盗，请勿绑定重要业务<br>
+4：如果您不熟悉或者不会使用，请阅读使用帮助，不会用的情况下不建议使用<br>
+5：土豆群：haozhuma（非此id都是假冒的）<br>
+6：飞机群：haozhuma（非此id都是假冒的）
+<div id="timeout"></div>
+</blockquote>
+<div id="qrcode" text-align="center"></div>
+</div>
+<div class="layui-card-body">
+<div class="layui-form-item">
+<label class="layui-form-label">搜索项目</label>
+<div class="layui-input-block">
+<div class="input-button-group">
+<input type="text" name="ggc" lay-verify="required" placeholder="请输入项目名称" autocomplete="off" class="layui-input">
+<button class="layui-btn" onclick="addssXiangmu()">搜索项目</button>
+</div>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">选择项目</label>
+<div class="layui-input-inline" style="width: 50%;">
+<select name="xiangmu" lay-filter="aihao" id="list">
+<option value=""></option>
+</select>
+</div>
+</div>
+<div class="layui-form-item" style="display:none">
+<label class="layui-form-label">选择国家</label>
+<div class="layui-input-block" style="width: 70%;">
+<select name="country" lay-verify="required" id="country" lay-search>
+<option value=""></option>
+</select>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">运营商</label>
+<div class="layui-input-inline" style="width: 50%;">
+<select name="isp" lay-verify="required" id="isp" lay-search>
+<option value="">不限制</option>
+<option value="1">中国移动</option>
+<option value="9">中国电信</option>
+<option value="5">中国联通</option>
+<option value="14">中国广电</option>
+<option value="16">虚拟运营商</option>
+</select>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">选择省份</label>
+<div class="layui-input-inline" style="width: 50%;">
+<select name="Province" lay-verify="required" id="Province" lay-search>
+<option value="">不限制</option>
+<option value="11">北京</option>
+<option value="12">天津</option>
+<option value="13">河北省</option>
+<option value="14">山西省</option>
+<option value="15">内蒙古</option>
+<option value="21">辽宁省</option>
+<option value="22">吉林省</option>
+<option value="23">黑龙江省</option>
+<option value="31">上海市</option>
+<option value="32">江苏省</option>
+<option value="33">浙江省</option>
+<option value="34">安徽省</option>
+<option value="35">福建省</option>
+<option value="36">江西省</option>
+<option value="37">山东省</option>
+<option value="41">河南省</option>
+<option value="42">湖北省</option>
+<option value="43">湖南省</option>
+<option value="44">广东省</option>
+<option value="45">广西省</option>
+<option value="46">海南省</option>
+<option value="50">重庆市</option>
+<option value="51">四川省</option>
+<option value="52">贵州省</option>
+<option value="53">云南省</option>
+<option value="54">西藏</option>
+<option value="61">陕西省</option>
+<option value="62">甘肃省</option>
+<option value="63">青海省</option>
+<option value="64">宁夏</option>
+<option value="65">新疆区</option>
+</select>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">提取数量</label>
+<div class="layui-input-inline" style="width: 35%;">
+<input value="1" type="text" name="num" lay-verify="required" placeholder="请输入提取数量" autocomplete="off" class="layui-input">
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">号码类型</label>
+<div class="layui-input-block">
+<input type="radio" name="type" value="" title="不限" checked>
+<input type="radio" name="type" value="2" title="实卡">
+<input type="radio" name="type" value="1" title="虚拟卡">
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">指定手机</label>
+<div class="layui-input-block">
+<div class="input-button-group">
+<input value="" type="text" name="phone" lay-verify="required" placeholder="请输入需要指定的号码" autocomplete="off" class="layui-input">
+<button class="layui-btn" onclick="duoci()">批量指定</button>
+</div>
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">指定号段</label>
+<div class="layui-input-inline" style="width: 50%;">
+<input value="" type="text" name="paragraph" lay-verify="required" placeholder="请输入需要指定的号段" autocomplete="off" class="layui-input">
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">排除号段</label>
+<div class="layui-input-inline" style="width: 50%;">
+<input value="" type="text" name="exclude" lay-verify="required" placeholder="请输入需要排除的号段" autocomplete="off" class="layui-input">
+</div>
+</div>
+<div class="layui-form-item">
+<label class="layui-form-label">提示音</label>
+<input type="checkbox" name="switch" lay-skin="switch" lay-filter="switchTest" lay-text="ON|OFF">
+</div>
+<div class="layui-form-item">
+<div class="layui-input-block">
+<button class="layui-btn" onclick="getPhone()">获取号码</button>
+<button class="layui-btn layui-btn-danger" onclick="shifangAll()">释放全部</button>
+</div>
+</div>
+<div class="table-wrap">
+<table class="layui-table" style="min-width: 900px;">
+<thead>
+<tr>
+<th style="width: 30px">序号</th>
+<th style="width: 80px;">项目ID</th>
+<th style="width: 80px;">区号</th>
+<th style="width: 150px;">运营商</th>
+<th style="width: 80px;">归属地</th>
+<th style="width: 180px;">号码</th>
+<th style="width: 80px;">识别码</th>
+<th>完整内容</th>
+<th style="width: 170px;">最后来码时间</th>
+<th style="width: 170px;">状态</th>
+<th style="width: 140px">操作</th>
+</tr>
+</thead>
+<tbody id="tabList"></tbody>
+</table>
+</div>
+</div>
+<div class="layui-form-item layui-hide">
+<input disabled type="button" lay-submit lay-filter="LAY-user-front-submit" id="LAY-user-front-submit" value="确认">
+</div>
+</div>
+</div>
+</div>
+<audio id="myAudio" src="../../../config/dd.wav" disabled></audio>
+<script src="../../../config/config.js"></script>
+<script>var $,form,token,listPhone;var smswav='OFF';listPhone =[];layui.config({base:'../../../layuiadmin/'
+}).extend({index:'lib/index'
+}).use(['index','form','layer'],function(){$ =layui.$;var layer =layui.layer;form =layui.form;$.post("/api.php",res=>{token =res.token;});$.ajax({url:'../../../save_switch_status.php',type:'POST',dataType:'json',success:function(response){var switchStatus =response.success;var switchElement =$('[name="switch"]');smswav =switchStatus;switchElement.prop('checked',switchStatus ==='ON');form.render('checkbox');},error:function(xhr,status,error){console.error('Failed to read switch status:',error);}
+});setInterval(function() {var tokenTmp;$.post("/api.php",res =>{tokenTmp =res.token;if (tokenTmp ===false ||typeof tokenTmp ==='undefined' ||tokenTmp ==='undefined') {layer.confirm("您已经掉线，请重新登录<br>如果窗口重叠,请手动刷新浏览器",{icon:2,title:'提示',btn:['重新登录']
+},function(index) {window.location.href ='../../../login.php';layer.close(index);});}
+});},10000);form.on('switch(switchTest)',function(data){var isChecked =data.elem.checked;$.ajax({url:'../../../save_switch_status.php',type:'POST',data:{switchStatus:isChecked ?'ON' :'OFF' },dataType:'json',success:function(response){smswav =response.success;},error:function(xhr,status,error){console.error('Failed to save switch status:',error);}
+});});});function duoci() {$('#phoneStatus').empty();var screenWidth =window.innerWidth ||document.documentElement.clientWidth ||document.body.clientWidth;var isMobile =screenWidth < 768;var areaWidth =isMobile ?'90%' :'90%';var areaHeight =isMobile ?'50%' :'50%';if (!isMobile) {areaWidth ='50%';areaHeight ='70%';}
+layer.open({type:1,title:'批量指定手机',area:[areaWidth,areaHeight],content:'<div class="layui-form" style="padding: 20px;">' +
+'<div class="layui-form-item">' +
+'<textarea id="phones" name="phones" class="layui-textarea" placeholder="每行输入一条手机号"></textarea>' +
+'</div>' +
+'<div class="layui-form-item">' +
+'<div id="phoneStatus" class="phone-status" style="height: 150px; overflow-y: auto; background-color: black; color: white; padding: 5px;" readonly></div>' +
+'</div>' +
+'<div class="layui-form-item" style="text-align: right;">' +
+'<button class="layui-btn" onclick="submitPhones()">获取号码</button>' +
+'</div>' +
+'<div style="text-align: left;">这是一个新的指定号码功能,使用期间有问题可联系客服反馈。</div>' +
+'</div>',});}
+function submitPhones() {var uuid =$("#list").val();var url =$site.API_URL + "sms/?api=getPhone&token=" + token;var data ="&sid=" + uuid;if (token ==null ||token =='') {layer.msg("请求失败，请重新登陆!",{icon:2,offset:'15px' });return;}
+if (!uuid) {layer.msg("请选择要获取的项目");return;}
+var phonesText =$('#phones').val().trim();var phonesArray =phonesText.split('\n');$.each(phonesArray,function(index,phone) {$.get(url + data + '&phone=' + phone,function(ret) {try {var res =JSON.parse(ret);var statusColor =res.code ==="-1" ?'yellow' :(res.code ==="0" ?'cyan' :'cyan');var msg =res.msg !==undefined ?res.msg :'Undefined msg';var newLogEntry ='<div style="color: ' + statusColor + ';">' + phone + '：' + msg + '</div>';var currentLog =$("#phoneStatus").html();var updatedLog =newLogEntry + currentLog;$("#phoneStatus").html(updatedLog);if(res.code =="0"){var lshtml ='<p class="djs" data-uuid="'+uuid+'" data-qu="'+res.country_qu+'" data-gsd="'+res.phone_gsd +'" data-phone="'+res.phone+'"><span>1</span>/240等待短信</p>';var delArr =[];delArr.push({"phone":res.phone ,"uuid" :uuid});for (var ls in delArr){var index2 =delArr[ls];delList(index2.phone,index2.uuid);}
+delArr =[];listPhone.push({"phone":res.phone,"uuid":uuid,"regio":res.regio
+});$("#tr"+res.phone+"-"+uuid).remove();addList(uuid,res.country_name,res.country_qu,res.sp,res.phone_gsd,res.phone,'','','',lshtml);}
+} catch (error) {console.error("JSON 解析错误:",error);}
+});});}
+function addssXiangmu() {var inputs =$("input[name='ggc']").val();if(inputs ==''){layer.msg("请输入关键词",{icon:2,offset:'15px'});return;}
+$.get("/api.php?type=2&gjc="+inputs,res=>{if(res.code !=200){layer.msg(res.msg,{icon:2,offset:'15px'});return;}
+var html ='';for (val in res.data){var ls =res.data[val];html +='<option value="'+ls.id+'">'+ls.id+'----'+ls.mc+'----'+ls.dj+'</option>'
+}
+var list =$("#list");list.empty();list.append(html);form.render('select');});}
+function addcountry() {$.get("/api.php?type=17",res=>{if(res.code !=200){layer.msg("接口异常,请重新登陆!",{icon:2,offset:'15px'});return;}
+var html ='';for (val in res.data){var ls =res.data[val];html +='<option value="'+ls.country_code+'">'+ls.country_name+'['+ls.country_code+']'+ls.country_qu+'</option>'
+}
+var list =$("#country");list.empty();list.append(html);form.render(0);});}
+function getPhone() {var uuid =$("#list").val();var sheng =$("#Province").val();var isp =$("#isp").val();var url =$site.API_URL + "sms/?api=getPhone&token="+token;var type =$("input[name='type']:checked").val();var data ="sid=" + uuid+"&Province="+sheng+"&ascription="+type+"&isp="+isp;if (token ==null ||token ==''){layer.msg("请求失败,请重新登陆!",{icon:2,offset:'15px'});return;}
+if(type==1 ||type==2){data =data + "&sp="+type;}
+var phones =$("input[name='phone']").val();var paragraph =$("input[name='paragraph']").val();var exclude =$("input[name='exclude']").val();if(paragraph.length >0){data =data + "&paragraph="+paragraph;}
+if(exclude.length >0){data =data + "&exclude="+exclude;}
+if(phones.length >0){data =data + "&phone="+phones;}
+if(phones ==false){num =parseInt($("input[name='num']").val());}else{num =1;}
+if(!uuid){layer.msg("请选择要获取的项目");return;}
+if(!num){layer.msg("请输入要获取的手机号数量");return;}
+for (var i=0;i<num;i++){$.get(url,data,res=>{res =eval('('+res+')');if(res.code!=0){layer.msg(res.msg);return;}
+var lshtml ='<p class="djs" data-uuid="'+uuid+'" data-qu="'+res.country_qu+'" data-gsd="'+res.phone_gsd +'" data-phone="'+res.phone+'"><span>1</span>/240等待短信</p>';if(duoci==0){lshtml ='<p class="dcdjs" data-uuid="'+uuid+'" data-qu="'+res.country_qu+' " data-gsd="'+res.phone_gsd +'" data-phone="'+res.phone+'"><span>1</span>/240等待短信</p>';}
+var delArr =[];delArr.push({"phone":res.phone ,"uuid" :uuid});for (var ls in delArr){var index =delArr[ls];delList(index.phone,index.uuid);}
+delArr =[];listPhone.push({"phone":res.phone,"uuid":uuid,"duoci":duoci,"regio":res.regio
+});$("#tr"+res.phone+"-"+uuid).remove();addList(uuid,res.country_name,res.country_qu,res.sp,res.phone_gsd,res.phone,'','','',lshtml);});}
+}
+setInterval(()=>{var djs =$(".djs");for (var i=0;i<djs.length;i++){var spans =djs.eq(i).eq(0).children().eq(0);if(djs.eq(i).eq(0).children().length >=1){var nums =parseInt(spans.text()) + 1;if(nums >=240){djs.eq(i).html('超时释放');var uuid =djs.eq(i).data("uuid");var phone =djs.eq(i).data("phone");time_shifang(phone,uuid);}else{spans.text(nums);}
+}
+}
+},2000);setInterval(()=>{CheckSms();},3000);async function CheckSms(){var index;var res;var phone;var uuid;var delArr =[];var rows =document.getElementById("tabList").rows.length;for (var i=0;i<rows;i++){index =i;if(!listPhone[i]) continue;phone =listPhone[i].phone;uuid =listPhone[i].uuid;var dxnr =$("#text_"+phone+"-"+uuid).html();$("#ids_"+phone+"_"+uuid).text(i+1);if (token ==null ||token ==''){layer.msg("请求失败,请重新登陆!",{icon:2,offset:'15px'});shifang(phone,uuid)
+return;}
+if(dxnr.length ==0 &&phone !=''){res =await getCode(uuid,phone);res =eval('('+res+')');if(res.code ==-2){$("#uptime_"+phone+"-"+uuid).text("");$("#text_"+phone+"-"+uuid).text(res.msg);$("#status_"+phone).text("获取失败");}
+if(res.code ==0 &&res.yzm!=''){$("#text_"+phone+"-"+uuid).text(res.sms);$("#code_"+phone).attr("data-clipboard-text",res.yzm);$("#code_"+phone).text(res.yzm);if(smswav =='ON'){document.getElementById('myAudio').play();}
+$("#status_"+phone).text("获取成功");if(listPhone[index] &&listPhone[index].duoci ==1){delArr.push({"phone":phone ,"uuid" :uuid});} 
+}
+if(res.code ==-1){$("#uptime_"+phone+"-"+uuid).text(res.time);}
+}
+}
+for (var ls in delArr){var idx =delArr[ls];delList(idx.phone,idx.uuid);}
+delArr =[];}
+async function getCode(uuid,phone){var url =$site.API_URL + "sms/?api=getMessage&token="+token+"&sid="+uuid+"&phone="+phone+"&tm="+Date.now();return new Promise((resolve,reject)=>{$.get(url,function(res){resolve(res) ;});})
+}
+function addList(uuid,country_name,country_qu,sp,phone_gsd,phone,text,code,uptime,status) {var xuhao =$("#tabList>tr").length + 1;var phoneCellHtml ='<span class="phone-cell" id="phonecell_'+phone+'_'+uuid+'">' +
+'<span class="copy-able" data-clipboard-text="'+phone+'" id="phone_'+phone+'">'+phone+'</span>' +
+'</span>';var html ='<tr id="tr'+phone+'-'+uuid+'">' +
+'  <td id="ids_'+phone+'_'+uuid+'">'+xuhao+'</td>' +
+'  <td id="uuid_'+phone+'">'+uuid+'</td>' +
+'  <td id="qu_'+phone+'">'+country_qu+'</td>' +
+'  <td class="centered" id="sp_'+phone+'">'+sp+'</td>' +
+'  <td id="gsd_'+phone+'">'+phone_gsd+'</td>' +
+'  <td>'+ phoneCellHtml +'</td>' +
+'  <td class="copy-able" data-clipboard-text="'+code+'" id="code_'+phone+'">'+code+'</td>' +
+'  <td id="text_'+phone+'-'+uuid+'">'+text+'</td>' +
+'  <td id="uptime_'+phone+'-'+uuid+'">'+uptime+'</td>' +
+'  <td id="status_'+phone+'">'+status+'</td>' +
+'  <td>' +
+'    <button type="button" class="layui-btn layui-btn-sm layui-btn-danger" style="padding: 0 5px;" onclick="shifang(\''+phone+'\',\''+uuid+'\',\''+xuhao+'\')">释放</button>' +
+'    <button type="button" class="layui-btn layui-btn-sm layui-btn-warm" style="padding: 0 5px;" onclick="lahei(\''+phone+'\',\''+uuid+'\',\''+xuhao+'\')">拉黑</button>' +
+'  </td>' +
+'</tr>';$("#tabList").append(html);initClipboard();var url ="/api.php?type=47&token="+token+"&sid="+encodeURIComponent(uuid);$.get(url,function(res){res =(typeof res ==='string') ?(function(){try{return JSON.parse(res)}catch(e){return {}}})() :res;if(res &&res.code ==0){var btnHtml ='<span class="detect-btn" id="detect_'+phone+'_'+uuid+'" onclick="onDetectClick(\''+phone+'\', \''+uuid+'\')">[检测]</span>';$('#phonecell_'+phone+'_'+uuid).append(btnHtml);}
+});}
+function shifangAll() {var url =$site.API_URL + 'sms/?api=cancelAllRecv&token='+token;$.get(url,res=>{res =eval('('+res+')');if(res.code ==0){$("#tabList").empty();layer.msg("释放成功");listPhone =[];listPhone.length=0;return
+}
+layer.msg(res.msg);});}
+function delList(phone,uuid) {for (var i=0;i<listPhone.length;i++){if(uuid ==listPhone[i].uuid &&phone ==listPhone[i].phone){listPhone.splice(i,1);return;}
+}
+}
+function time_shifang(phone,uuid) {var url =$site.API_URL + 'sms/?api=cancelRecv&token='+token+'&sid='+uuid+'&phone='+phone;$.get(url,res=>{res =eval('('+res+')');if(res.code ==0){layer.msg("超时释放");delList(phone,uuid);$("#tr"+phone+"-"+uuid).remove();return
+}
+layer.msg(res.msg);});}
+function shifang(phone,uuid) {var url =$site.API_URL + 'sms/?api=cancelRecv&token='+token+'&sid='+uuid+'&phone='+phone;$.get(url,res=>{res =eval('('+res+')');if(res.code ==0){layer.msg("释放成功");delList(phone,uuid);$("#tr"+phone+"-"+uuid).remove();return
+}
+layer.msg(res.msg);});}
+function lahei(phone,uuid) {var url =$site.API_URL + 'sms/?api=addBlacklist&token='+token+'&sid='+uuid+'&phone='+phone;$.get(url,res=>{res =eval('('+res+')');if(res.code ==0){layer.msg("拉黑成功");delList(phone,uuid);$("#tr"+phone+"-"+uuid).remove();return
+}
+layer.msg(res.msg);});}
+function onDetectClick(phone,sid) {var $btn =$("#detect_"+phone+"_"+sid);if ($btn.length ===0) return;if ($btn.data('loading') ===1) return;$btn.data('loading',1).text('[检测中...]');Detection(phone,sid,function(success,stateOrMsg) {if (success) {var state =(stateOrMsg ||'').trim();var cls ='detect-pill';if (state ==='新号') {cls +=' detect-pill-new';} else if (state ==='老号') {cls +=' detect-pill-old';} else {cls +=' detect-pill-new';}
+$btn.replaceWith('<span class="'+cls+'">' + state + '</span>');} else {layer.msg(stateOrMsg ||'检测失败',{icon:2,offset:'15px'});$btn.data('loading',0).text('[检测]');}
+});}
+function Detection(phone,sid,cb){$.post("/api.php?type=46&token="+token+"&phone="+encodeURIComponent(phone)+"&sid="+encodeURIComponent(sid),function(res) {var data =res;if (typeof res ==='string') {try {data =JSON.parse(res);} catch(e) {}
+}
+if (data &&data.code ===0) {cb &&cb(true,data.state ||'成功');} else {cb &&cb(false,(data &&data.msg) ?data.msg :'检测失败');}
+}).fail(function(xhr){cb &&cb(false,'网络错误：' + xhr.status);});}
+function initClipboard() {if (window._clipInst) {window._clipInst.destroy();window._clipInst =null;}
+ window._clipInst =new ClipboardJS('.copy-able');window._clipInst.on('success',function(e) {e.clearSelection();layui.layer &&layui.layer.msg("复制成功");});window._clipInst.on('error',function() {layui.layer &&layui.layer.msg("复制失败，请手动复制",{icon:2});});}
+initClipboard();</script>
+</body>
+</html>

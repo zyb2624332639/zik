@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"phpsessid":"8rk3kdj91egm07637r1vvgpvp1","captured_ts":1788125819,"note":"失效后用浏览器登录 h5.haozhuma.cn 抓取新 PHPSESSID 更新此处","web_token":"12979f4ebab7cfff50a0aae7a465c4b3981e6e15b0c54fd853188c0a8f2c5be25e7c10881776463e557346b8cf0cae5fb464752fced4a6a7f575cd4e734324d3e992b7557b46c94c5a79f778419830ec","web_token_ts":1788127565}

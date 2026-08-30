@@ -1,0 +1,1312 @@
+/* ===== 基础重置样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-bottom: 90px !important; /* 增加底部间距 */
+    color: #333;
+    position: relative;
+}
+
+/* ===== 主容器 ===== */
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    padding-bottom: 30px !important; /* 额外的安全间距 */
+    min-height: calc(100vh - 90px);
+}
+
+/* ===== 公告栏样式 ===== */
+.marquee-container {
+    width: calc(100% - 30px);
+    max-width: 400px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.marquee-content {
+    white-space: nowrap;
+    color: #666;
+    font-size: 14px;
+    animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+/* ===== 新的头部标题栏样式 ===== */
+.header-section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-section .back-button {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #007aff;
+    margin-bottom: 0;
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 122, 255, 0.1);
+}
+
+.header-section .back-button:hover {
+    color: #0062cc;
+    background: rgba(0, 122, 255, 0.2);
+}
+
+.header-section h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+}
+/* 手机号码状态信息样式 */
+.phone-status-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.status-text {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.status-text:before {
+    content: "⏱️";
+    margin-right: 6px;
+}
+
+.phone-location {
+    font-size: 12px;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+/* 成功状态样式 */
+.phone-status-info.success {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+.phone-status-info.success .status-text:before {
+    content: "✅";
+}
+
+/* 错误状态样式 */
+.phone-status-info.error {
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.phone-status-info.error .status-text:before {
+    content: "❌";
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .phone-status-info {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+    }
+    
+    .status-text {
+        font-size: 13px;
+    }
+    
+    .phone-location {
+        font-size: 11px;
+    }
+}
+/* 提示音开关样式 */
+.sound-toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sound-toggle-checkbox {
+    display: none;
+}
+
+.sound-toggle-label {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+    background-color: #ccc;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.sound-toggle-label:hover {
+    background-color: #bbb;
+}
+
+.sound-toggle-checkbox:checked + .sound-toggle-label {
+    background-color: #4CAF50;
+}
+
+.sound-toggle-checkbox:checked + .sound-toggle-label:hover {
+    background-color: #45a049;
+}
+
+.sound-toggle-switch {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.sound-toggle-checkbox:checked + .sound-toggle-label .sound-toggle-switch {
+    transform: translateX(26px);
+}
+
+.sound-toggle-inner {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sound-toggle-checkbox:checked + .sound-toggle-label .sound-toggle-inner {
+    opacity: 1;
+}
+
+.sound-toggle-inner:before {
+    content: "ON";
+}
+
+.sound-toggle-text {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    min-width: 30px;
+    transition: color 0.3s ease;
+}
+
+.sound-toggle-checkbox:checked ~ .sound-toggle-text {
+    color: #4CAF50;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .sound-toggle-wrapper {
+        gap: 8px;
+    }
+    
+    .sound-toggle-label {
+        width: 44px;
+        height: 22px;
+        border-radius: 11px;
+    }
+    
+    .sound-toggle-switch {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .sound-toggle-checkbox:checked + .sound-toggle-label .sound-toggle-switch {
+        transform: translateX(22px);
+    }
+    
+    .sound-toggle-text {
+        font-size: 13px;
+    }
+}
+
+/* 动画效果增强 */
+.sound-toggle-label {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sound-toggle-switch {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sound-toggle-text {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 禁用状态 */
+.sound-toggle-label.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sound-toggle-label.disabled:hover {
+    background-color: #ccc;
+}
+
+.sound-toggle-checkbox:checked + .sound-toggle-label.disabled:hover {
+    background-color: #4CAF50;
+}
+/* 用户信息卡片样式 */
+.user-info-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.user-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.stat-icon.balance {
+    background: rgba(76, 175, 80, 0.3);
+}
+
+.stat-icon.count {
+    background: rgba(255, 152, 0, 0.3);
+}
+
+.stat-icon i {
+    font-size: 20px;
+    color: white;
+}
+
+.stat-content {
+    width: 100%;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    word-break: break-all;
+}
+
+/* 充值按钮样式 */
+.recharge-button {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.recharge-button:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+}
+
+.recharge-button:active {
+    transform: translateY(0);
+}
+
+
+/* ===== 九宫格系统（首页） ===== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+.grid-item {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.grid-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.grid-icon {
+    font-size: 26px;
+    color: #007aff;
+    margin-bottom: 8px;
+}
+
+.grid-text {
+    font-size: 13px;
+    text-align: center;
+    word-break: break-word;
+    width: 100%;
+}
+
+/* ===== 详情页样式 ===== */
+.detail-container {
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.detail-title {
+    font-size: 20px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* ===== 功能中心头部区域 ===== */
+.profile-header {
+    padding: 20px;
+    background: #f8f8f8;
+    position: relative;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.back-button {
+    position: absolute;
+    left: 15px;
+    top: 25px;
+    font-size: 18px;
+    color: #007aff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.back-button:hover {
+    color: #0062cc;
+}
+
+.back-button i {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+/* ===== 白色容器（表单容器） ===== */
+.white-container {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    width: 100%;
+}
+
+/* ===== 分组标题 ===== */
+.section-title {
+    margin-bottom: 15px;
+    padding-left: 8px;
+    border-left: 3px solid #007aff;
+    color: #333;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== 表单组样式 ===== */
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-label {
+    flex-shrink: 0;
+    width: 80px;
+    font-size: 14px;
+    color: #555;
+    margin-right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.form-control {
+    flex: 1 1 auto;
+    min-width: 50px;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: #007aff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+/* ===== 自定义选择器样式 ===== */
+.select-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 50px;
+}
+
+.select-trigger {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: white;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.select-trigger:hover {
+    border-color: #007aff;
+}
+
+.select-trigger::after {
+    content: "▼";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #666;
+    transition: transform 0.3s;
+}
+
+.select-trigger.active::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.select-options {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+    z-index: 1000;
+    max-height: 50vh;
+    overflow-y: auto;
+    transition: bottom 0.3s ease;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.select-options.show {
+    bottom: 80px; /* 调整为底部导航高度 + 10px */
+}
+
+.select-option {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.select-option:last-child {
+    border-bottom: none;
+}
+
+.select-option:hover {
+    background: #f5f5f7;
+}
+
+.select-option.selected {
+    background: #007aff;
+    color: white;
+}
+
+.select-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.select-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ===== 卡片式单选按钮组 ===== */
+.radio-group-container {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    flex: 1;
+}
+
+.radio-group-options {
+    display: inline-flex;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8f8f8;
+    padding: 0;
+    position: relative;
+    height: 32px;
+    line-height: 30px;
+}
+
+.radio-option {
+    position: relative;
+    flex: 1;
+}
+
+.radio-option input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.radio-option label {
+    display: block;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    position: relative;
+    height: 100%;
+    margin: 0;
+}
+
+/* 选中状态 */
+.radio-option input:checked + label {
+    background: #007aff;
+    color: white;
+    box-shadow: 0 0 0 1px #007aff;
+    z-index: 1;
+}
+
+/* 第一个和最后一个选项的圆角处理 */
+.radio-option:first-child input:checked + label {
+    border-top-left-radius: 7px;
+    border-bottom-left-radius: 7px;
+}
+
+.radio-option:last-child input:checked + label {
+    border-top-right-radius: 7px;
+    border-bottom-right-radius: 7px;
+}
+
+/* 选项间隔线 */
+.radio-option:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background-color: rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+/* 悬停效果 */
+.radio-option label:hover {
+    background: #f0f0f0;
+}
+
+.radio-option input:checked + label:hover {
+    background: #0062cc;
+}
+
+/* ===== 按钮样式 ===== */
+.btn {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-left: 8px;
+    white-space: nowrap;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #007aff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0062cc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.btn-danger {
+    background-color: #FF3B30;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #d12b20;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+.btn-warning {
+    background-color: #ff9500;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #e6850e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3);
+}
+
+/* ===== 按钮组 ===== */
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.button-group .btn {
+    margin-left: 0;
+    flex: 1;
+    min-width: 80px;
+}
+
+/* ===== 3D分割线 ===== */
+.divider-3d {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    margin: 20px 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* ===== 个人中心样式 ===== */
+.profile-avatar {
+    font-size: 60px;
+    color: #007aff;
+    margin-top: 10px;
+}
+
+.profile-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: white;
+    margin: 0 -15px;
+}
+
+.profile-details {
+    text-align: left;
+    line-height: 1.6;
+}
+
+.recharge-btn {
+    background: #007aff;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.recharge-btn:hover {
+    background: #0062cc;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin: 0 -15px;
+}
+
+.menu {
+    background: white;
+    margin: 0 -15px;
+}
+
+.menu-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background: #f8f9fa;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item i {
+    margin-right: 10px;
+    color: #007aff;
+    width: 20px;
+    text-align: center;
+}
+
+/* ===== Toast 提示样式 ===== */
+.toast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background-color: #007aff;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1500;
+    max-width: 80%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+.toast-success {
+    background-color: #34C759;
+}
+
+.toast-error {
+    background-color: #FF3B30;
+}
+
+.toast-info {
+    background-color: #007aff;
+}
+
+/* ===== 响应式设计 ===== */
+@media (min-width: 768px) {
+    .marquee-container,
+    .content-container {
+        max-width: 450px;
+    }
+
+    .grid-container {
+        gap: 18px;
+    }
+
+    .grid-icon {
+        font-size: 28px;
+    }
+
+    .grid-text {
+        font-size: 14px;
+    }
+
+    .nav-icon {
+        font-size: 24px;
+    }
+}
+/* ===== 表格样式 ===== */
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 15px 0;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table thead {
+    background: #f8f9fa;
+}
+
+.data-table th {
+    padding: 12px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.data-table tr:hover {
+    background: #f8f9fa;
+}
+
+/* 表格列宽控制 */
+.checkbox-col { width: 40px; }
+.id-col { width: 60px; }
+.name-col { width: 100px; }
+.phone-col { width: 120px; }
+.amount-col { width: 100px; }
+.status-col { width: 80px; }
+.date-col { width: 100px; }
+.action-col { width: 120px; }
+
+/* 金额样式 */
+.amount {
+    color: #007aff;
+    font-weight: 600;
+}
+
+/* 状态标签 */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-inactive {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-banned {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* 迷你按钮 */
+.btn-mini {
+    padding: 4px 8px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 4px;
+    transition: all 0.2s;
+}
+
+.btn-edit {
+    background: #007aff;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #0062cc;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+}
+
+/* 分页样式 */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagination-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.page-btn {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.page-btn:hover {
+    background: #f8f9fa;
+    border-color: #007aff;
+}
+
+.page-btn.active {
+    background: #007aff;
+    color: white;
+    border-color: #007aff;
+}
+
+.page-dots {
+    padding: 0 5px;
+    color: #999;
+}
+
+/* 复选框美化 */
+input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ddd;
+    border-radius: 3px;
+    background: white;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background: #007aff;
+    border-color: #007aff;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    left: 1px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* 表格滚动条美化 */
+.table-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .table-container {
+        margin: 15px -15px;
+        border-radius: 0;
+    }
+    
+    .data-table {
+        min-width: 600px;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 8px 6px;
+        font-size: 13px;
+    }
+    
+    .btn-mini {
+        padding: 3px 6px;
+        font-size: 11px;
+    }
+    
+    .pagination-container {
+        flex-direction: column;
+        text-align: center;
+        margin: 15px -15px 0 -15px;
+        border-radius: 0;
+    }
+    
+    .pagination-controls {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .data-table {
+        min-width: 500px;
+    }
+    
+    .phone-col,
+    .date-col {
+        display: none;
+    }
+    
+    .page-numbers .page-btn:not(.active) {
+        display: none;
+    }
+    
+    .page-numbers .page-btn.active ~ .page-btn:first-of-type,
+    .page-numbers .page-btn.active ~ .page-btn:last-of-type {
+        display: inline-block;
+    }
+}
+/* ====================================================================== */
+/* ========================= 底部导航样式区域 ========================= */
+/* ====================================================================== */
+
+/* ===== 底部导航 - 超强固定样式 ===== */
+.bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    height: 70px !important;
+    background-color: white !important;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08) !important;
+    z-index: 1200 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    flex-shrink: 0 !important;
+    min-height: 70px !important;
+    max-height: 70px !important;
+}
+
+.nav-container {
+    width: 100% !important;
+    max-width: 500px !important;
+    height: 70px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    padding: 0 15px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+}
+
+.nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    flex: 1 !important;
+    text-align: center !important;
+    height: 54px !important;
+    max-width: 80px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+}
+
+.nav-item.active {
+    background-color: rgba(0, 122, 255, 0.1) !important;
+}
+
+.nav-icon {
+    font-size: 22px !important;
+    color: #666 !important;
+    margin-bottom: 4px !important;
+    transition: all 0.2s ease !important;
+    line-height: 1 !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+.nav-item.active .nav-icon {
+    color: #007aff !important;
+}
+
+.nav-text {
+    font-size: 12px !important;
+    color: #666 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.nav-item.active .nav-text {
+    color: #007aff !important;
+}
+
+/* 防止任何可能的覆盖 */
+.bottom-nav,
+.bottom-nav * {
+    box-sizing: border-box !important;
+}
+
+/* 确保页面内容不会覆盖导航 */
+html {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+body {
+    padding-bottom: 90px !important;
+    margin-bottom: 0 !important;
+}
+
+/* ====================================================================== */
+/* ========================= 底部导航样式区域结束 ===================== */
+/* ====================================================================== */
