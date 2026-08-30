@@ -1,0 +1,1 @@
+<?php exit; ?>$2y$12$dYlSpHOW5TuoZ8aKkjSCr.n2wI3Hk..iAoSFdcfdTIgdCzeCdE7O6

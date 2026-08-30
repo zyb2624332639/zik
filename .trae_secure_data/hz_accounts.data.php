@@ -1,0 +1,1 @@
+<?php exit; ?>[{"id":"acc_default","label":"默认账号","user":"1dd460d52ed86efeec51ac03655ce6910c53f7f19d9ec1b2d3e32a7522974c26","pass":"1dd460d52ed86efedb6cac72f44f27673772e364e3431036b112516f1e027ad6","author":"","enabled":true,"balance":null,"balance_ts":0,"last_used":0,"last_phone_time":0,"token":"","token_ts":0,"price":0.12}]

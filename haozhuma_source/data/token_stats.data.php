@@ -1,0 +1,1 @@
+<?php exit; ?>{"total":301,"pending":245,"got_phone":0,"polling":5,"code_ready":51,"done":0,"viewed":0,"mobile_done":0,"expired":0}
